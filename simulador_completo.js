@@ -9,7 +9,6 @@
   let plazoCalculado = 0;
   let creditoAprobado = false;
   let montoMaximo
-
   
 function ocultarSeccion(){
   let componente = document.getElementById("parametros");
@@ -48,12 +47,15 @@ function mostrarSeccion(id){
   let componente = document.getElementById(id);
   let listaClass = componente.classList;
   listaClass.add("activa");
-
 }
 
 function guardarTasa(){
   montoMaximo = 10000
   tasaInteres = recuperarInt("tasaInteres")
+  if(isNaN(tasaInteres)){
+    mostrarTexto("mensajeTasa","Ingrese un numero valido")
+    return
+  }
   if(tasaInteres >= 10 && tasaInteres <= 20){
     mostrarTexto("mensajeTasa","Tasa configurada correctamente: "+ tasaInteres + "%")
   }else{
